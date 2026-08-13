@@ -1,0 +1,143 @@
+:root {
+      --ink: #24423d;
+      --sage: #dce8df;
+      --paper: #f8f5ee;
+      --clay: #c77b5a;
+      --line: #d5d9cf;
+}
+
+html { scroll-behavior: smooth; }
+
+body { font-family: "DM Sans", sans-serif; color: var(--ink); }
+
+h1, h2, h3 { font-family: "Fraunces", serif; }
+
+.page-shell { width: 100%; }
+
+.leaf-line {
+    position: absolute;
+    border: 1px solid rgba(63, 103, 91, .22);
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.reveal { animation: reveal .7s ease both; }
+
+.reveal-delay { animation: reveal .7s .15s ease both; }
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.nav-link { position: relative; color:#24423d;}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .25s ease;
+}
+
+.nav-link:hover::after,
+
+.nav-link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+    
+.soft-card { box-shadow: 0 15px 40px rgba(37, 66, 61, .07); }
+    
+.focus-ring:focus-visible {
+    outline: 3px solid #c77b5a;
+    outline-offset: 3px;
+}
+    
+.map-grid {
+    background-color: #dce8df;
+    background-image:
+        linear-gradient(90deg, rgba(255,255,255,.42) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,.42) 1px, transparent 1px),
+        linear-gradient(135deg, transparent 45%, rgba(199,123,90,.38) 46%, rgba(199,123,90,.38) 49%, transparent 50%),
+        linear-gradient(30deg, transparent 42%, rgba(80,113,104,.28) 43%, rgba(80,113,104,.28) 47%, transparent 48%);
+    background-size: 42px 42px, 42px 42px, 180px 180px, 220px 220px;
+}
+    
+.map-pin {
+    box-shadow: 0 10px 24px rgba(36,66,61,.22);
+    animation: pin-float 2.8s ease-in-out infinite;
+}
+    
+@keyframes pin-float {
+    50% { transform: translateY(-7px); }
+}
+
+/* --- canva-* class definitions (previously undefined) --- */
+
+.canva-header {
+  background-color: var(--paper);
+}
+
+.canva-text {
+  color: var(--ink);
+}
+
+.canva-link {
+  color: var(--ink);
+}
+
+.canva-tag {
+  background-color: var(--sage);
+  color: var(--ink);
+}
+
+.canva-button {
+  background-color: var(--clay);
+  color: #fff;
+  border: 1px solid var(--clay);
+}
+
+/* outline/secondary variant - used together with Tailwind's "border" class,
+   e.g. the Doctoralia button */
+.canva-button.border {
+  background-color: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.canva-banner {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.canva-panel {
+  background-color: var(--sage);
+  border-left-color: var(--clay);
+}
+
+.canva-sidebar {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.canva-sidebar .canva-text {
+  color: var(--paper);
+}
+
+.canva-card {
+  background-color: #fff;
+}
+
+.canva-footer {
+  background-color: var(--paper);
+}
+
+.canva-image {
+  background-color: var(--sage);
+}
